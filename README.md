@@ -2,37 +2,45 @@
 
 Task Muncher fills your Trello board from your inbox and walks you through a daily review with Claude. You put tasks on Trello, Claude finds more in your email, and each morning you go through them together. Claude can set up meetings, draft emails for your approval and do research for you.
 
-## Install
+## Install in 5 steps
 
-**In the Claude app:** Settings → Customize → Plugins → Add → Add marketplace, then enter `theo949/taskmuncher` as the marketplace. Then open Discover, find Task Muncher and install it.
+About 10 minutes. Task Muncher runs in the Claude desktop app, on claude.ai and in the Claude in Chrome side panel. On mobile, reviews work but setup is easier on a computer. Claude Code is not supported.
 
-**In Claude Code:**
+### Step 1: Get Trello
 
-```
-/plugin install theo-taskmuncher --marketplace theo949/taskmuncher
-```
+**Skip this if you already use Trello.** Otherwise sign up at [trello.com](https://trello.com). The free plan works. Make sure you have a workspace (it's free to create one): the Trello connector needs it, and being a guest on someone else's board isn't enough.
 
-Before you run `/todo`, check [What you need](#what-you-need) below: Claude's memory and four connectors must be turned on first.
+### Step 2: Turn on Claude's memory
+
+In Claude, open **Settings → Your Claude → Memory** and switch on **Generate memory from chats**. Task Muncher saves your settings and what it learns about you there. See [Claude memory](#claude-memory) for what is kept and how to limit it.
+
+### Step 3: Connect Trello, Gmail and Google Drive
+
+**Skip any you have already connected.** In Claude, open **Settings → Customize → Connectors**, find each one in the list and press **Connect**:
+
+- **Trello**
+- **Gmail**
+- **Google Drive**
+- **Google Sheets** (a separate connector from Google Drive)
+- Optional: **Google Calendar**, so tasks can become calendar events
+
+Each connector asks you to approve what Claude may do. See [Permissions to allow](#permissions-to-allow) for what to tick and why.
+
+### Step 4: Install Task Muncher
+
+In Claude, open **Settings → Customize → Plugins → Add → Add marketplace** and enter `theo949/taskmuncher`. Then open **Discover**, find **Task Muncher** and install it.
+
+### Step 5: Run setup
+
+Type `/todo` in Claude. Setup runs once: it checks your connectors, asks a few questions, then builds your Trello board, a Google Sheet log and (on paid plans) the daily schedule. If setup stops part-way, type `/todo` again, or `/todo setup`, and it picks up where it left off.
 
 ## Plans
 
-A paid Claude plan is recommended. Life Automation does a lot of reading and checking on every run, and the scheduled helpers that do the prep ahead of time need a plan with scheduled tasks. It can run on a free plan, but the first email scan and each review can use up your free message limit, so you may be stopped part-way and have to wait for the limit to reset. Your place is saved when that happens. We can't promise a free plan will run without problems.
-
-## What you need
-
-**Where it runs:** the Claude desktop app, claude.ai and the Claude in Chrome side panel. On mobile, reviews work but setup is easier on a computer. Claude Code is not supported.
-
-- A Trello account (the free plan works)
-- Claude's memory turned on (Settings → Your Claude → Memory → "Generate memory from chats"). See [Claude memory](#claude-memory) below.
-- These connectors in Claude: **Trello**, **Gmail**, **Google Drive**, **Google Sheets**
-- Optional: **Google Calendar**, so tasks can become calendar events
-- Optional: a Claude plan with scheduled tasks, so the daily prep runs before you wake up. Without it, you run `/todo` by hand and each run starts with a quick scan of your email.
-
-To add a connector, open **Settings → Customize → Connectors**, find it in the list and press **Connect**.
+A paid Claude plan is recommended. Task Muncher does a lot of reading and checking on every run, and the scheduled helpers that do the prep ahead of time need a plan with scheduled tasks. It can run on a free plan, but the first email scan and each review can use up your free message limit, so you may be stopped part-way and have to wait for the limit to reset. Your place is saved when that happens. We can't promise a free plan will run without problems.
 
 ### Claude memory
 
-Life Automation needs Claude's memory turned on. It keeps two things there.
+Task Muncher needs Claude's memory turned on. It keeps two things there.
 
 - **Your settings:** your review time and days, time zone, email lookback, home address (if you give one), whether you're on a plan with scheduled tasks, and which setup step you reached, so an interrupted setup can continue.
 - **What it learns about you:** senders to ignore, people who matter most, the language to use with a recipient, and how you like cards handled. This is what makes the reviews better over time.
@@ -41,7 +49,7 @@ The scheduled helpers on paid plans run on their own, in a new session each time
 
 To turn it on, open **Settings → Your Claude → Memory** and switch on **Generate memory from chats**. Then type `/todo`, or `/todo setup` if setup already started.
 
-That switch lets Claude generate memory from all your chats, not only Life Automation. To limit it, open **Your memory → Manage** to see, edit or delete anything Claude has saved. Life Automation only needs its own entries, named "Life Automation settings" and "Life Automation learnings". Your home address is saved there, never in Trello or your sheet.
+That switch lets Claude generate memory from all your chats, not only Task Muncher. To limit it, open **Your memory → Manage** to see, edit or delete anything Claude has saved. Task Muncher only needs its own entries, named "Life Automation settings" and "Life Automation learnings". Your home address is saved there, never in Trello or your sheet.
 
 ### Permissions to allow
 
@@ -52,19 +60,18 @@ Each connector asks you to approve what Claude may do. Here is what to tick and 
   - "View your email messages and settings." Used to find to-dos in your email.
   - "Manage drafts and send emails." Used to send the emails you approve.
 
-  The third box, "Read, compose and send emails from your Gmail account", isn't needed. It appears because the Gmail connector is general-purpose, with actions like labeling and trashing that Life Automation never uses. Life Automation never labels, archives or deletes email, and never sends without showing you the exact text first.
+  The third box, "Read, compose and send emails from your Gmail account", isn't needed. It appears because the Gmail connector is general-purpose, with actions like labeling and trashing that Task Muncher never uses. Task Muncher never labels, archives or deletes email, and never sends without showing you the exact text first.
 - **Google Drive:** tick both boxes.
   - "See and download all your Google Drive files." Read-only. Used to open Google Docs, Sheets and files linked on your Trello cards, so the review can tell you what changed in them and prepare the card ahead of time. It reads these files and never changes them.
-  - "See, edit, create and delete only the specific Google Drive files that you use with this app." Limited to files Claude itself creates or opens. Used to create your Life Automation Log sheet and keep it up to date, and to create the Google Docs that longer `#offline` research results are saved in. It doesn't touch your other files, and Life Automation never deletes anything.
+  - "See, edit, create and delete only the specific Google Drive files that you use with this app." Limited to files Claude itself creates or opens. Used to create your Life Automation Log sheet and keep it up to date, and to create the Google Docs that longer `#offline` research results are saved in. It doesn't touch your other files, and Task Muncher never deletes anything.
 
   The second box alone is enough for setup and the daily run, and is the more private choice. Without the first, Claude can't read Google files linked on your cards, so the review skips them and you open those files yourself. For the full experience, tick both.
-- **Google Sheets:** a separate connector from Google Drive. Google shows one screen, titled "Claude for Google Drive wants additional access to your Google Account" (the Sheets connector uses the same Google app as Drive), with one permission: "See, edit, create and delete all your Google Sheets spreadsheets." Allow it. Life Automation uses it to read and write your Life Automation Log sheet, which keeps its records. Without it setup stops at the log sheet, because the scan has nowhere to save what it found. Google words this permission broadly (all your spreadsheets), and Life Automation only reads and writes its own log sheet.
+- **Google Sheets:** a separate connector from Google Drive. Google shows one screen, titled "Claude for Google Drive wants additional access to your Google Account" (the Sheets connector uses the same Google app as Drive), with one permission: "See, edit, create and delete all your Google Sheets spreadsheets." Allow it. Task Muncher uses it to read and write your Life Automation Log sheet, which keeps its records. Without it setup stops at the log sheet, because the scan has nowhere to save what it found. Google words this permission broadly (all your spreadsheets), and Task Muncher only reads and writes its own log sheet.
 
-## Get started
+## After setup
 
-1. Install the plugin, then type `/todo` in Claude. Setup runs once: it checks your connectors, asks a few questions, then builds your Trello board, a Google Sheet log and (on paid plans) the daily schedule.
-2. Open your new Trello board. You'll see a list called **Proposed** with tasks found in your email. They are only suggestions. Nothing happens until you approve them in your first `/todo` review.
-3. Type `/todo` in Claude and go through your tasks.
+1. Open your new Trello board. You'll see a list called **Proposed** with tasks found in your email. They are only suggestions. Nothing happens until you approve them in your first `/todo` review.
+2. Type `/todo` in Claude and go through your tasks.
 
 **Tip:** the Claude browser extension makes this smoother. With your Trello board open, press Cmd+E (Mac) or Ctrl+E (Windows), or click the Claude icon at the top right of your browser, to open Claude beside your board. Without the extension, keep a browser window with Trello next to the Claude app.
 
@@ -143,17 +150,17 @@ The sections are People, Documents, Events, Emails and Others, always in that or
 
 ## Privacy
 
-- Life Automation has no server of its own. Everything runs in your Claude account, through the connectors you approved. Nothing is sent to anyone else, and the plugin makes no network calls of its own.
+- Task Muncher has no server of its own. Everything runs in your Claude account, through the connectors you approved. Nothing is sent to anyone else, and the plugin makes no network calls of its own.
 - **What it reads:** your recent email (Gmail), your Trello board, the Google Docs, Sheets and Slides linked on your cards (Google Drive, read only) and, if you connect it, your calendar. It reads them to find tasks, to prepare your daily review and to tell you what changed.
 - **What it saves, and where:** your settings and what it learns about how you like cards handled are kept in Claude's memory. Your cards, comments and links are kept in Trello. A log sheet, called "Life Automation Log", is kept in your own Google Drive. It holds IDs, dates and short generic codes, not email text.
-- **How long:** until you delete it. Delete the Trello board, the log sheet and the Life Automation entries in Claude's memory (Settings → Your Claude → Memory) and nothing is left.
+- **How long:** until you delete it. Delete the Trello board, the log sheet and the entries named "Life Automation settings" and "Life Automation learnings" in Claude's memory (Settings → Your Claude → Memory) and nothing is left.
 - Your home address, if you give one for travel times, is saved in your Claude memory, never in Trello or your sheet. You can enter the nearest metro or bus stop instead.
 - It never sends an email without showing you the exact text first, and it never labels, archives or deletes your email.
 - It is meant for adults and is not intended for people under 18.
 
 ## Usage
 
-On a paid plan, Life Automation uses your Claude plan's usage, so check Settings → Usage now and then. The first email scan is the biggest. On a free plan you can't see your usage. You'll know you've hit the limit when Claude says you're out of messages until a set time. Your place is saved: setup and reviews pick up where they stopped, so wait for the reset and type `/todo`.
+On a paid plan, Task Muncher uses your Claude plan's usage, so check Settings → Usage now and then. The first email scan is the biggest. On a free plan you can't see your usage. You'll know you've hit the limit when Claude says you're out of messages until a set time. Your place is saved: setup and reviews pick up where they stopped, so wait for the reset and type `/todo`.
 
 ## Skills in this plugin
 
