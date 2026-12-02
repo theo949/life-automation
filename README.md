@@ -28,7 +28,7 @@ Each connector asks you to approve what Claude may do. See [Permissions to allow
 
 ### Step 4: Install Task Muncher
 
-Open [claude.ai/plugins](https://claude.ai/plugins) (or click **Plugins** in Claude's left sidebar). Click **Add** at the top right, choose **Add marketplace** and enter `theo949/taskmuncher`. Then find **Task Muncher** and install it.
+Open [claude.ai/plugins](https://claude.ai/plugins) (or click **Plugins** in Claude's left sidebar). Click **Add** at the top right, choose **Add marketplace**, then choose **Add from a repository** and enter `theo949/taskmuncher`. Then find **Task Muncher** and install it.
 
 ### Step 5: Run setup
 
